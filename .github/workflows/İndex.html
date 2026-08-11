@@ -1,0 +1,1102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For the nights you're away 🐸🦊</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f7f5ed;
+  color: #3f443b;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =========================
+   WELCOME SCREEN
+========================= */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  background: #f7f5ed;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+  z-index: 100;
+
+  text-align: center;
+}
+
+.welcome-content {
+  max-width: 480px;
+  animation: fadeIn 1s ease;
+}
+
+.big-emojis {
+  font-size: 42px;
+  margin-bottom: 25px;
+}
+
+.tiny {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9a9f91;
+  margin-bottom: 15px;
+}
+
+.welcome-content h1 {
+  font-size: 36px;
+  font-weight: 500;
+  color: #42483e;
+  margin: 0 0 25px;
+}
+
+.welcome-text {
+  color: #777c71;
+  line-height: 1.8;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.welcome-content button {
+  border: none;
+  background: #dfe8d7;
+  color: #4d5548;
+
+  padding: 15px 25px;
+  border-radius: 30px;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.welcome-content button:hover {
+  background: #d2dfc9;
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   MAIN SITE
+========================= */
+
+.app {
+  max-width: 700px;
+  margin: auto;
+  padding: 50px 22px;
+  text-align: center;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.emojis {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 500;
+  margin: 0 0 12px;
+  color: #42483e;
+}
+
+.subtitle {
+  font-size: 18px;
+  margin: 0;
+  color: #72786c;
+}
+
+.small {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #999d91;
+  margin-top: 18px;
+}
+
+.today-message {
+  background: #edf2e8;
+  border-radius: 15px;
+
+  padding: 14px;
+  margin: 0 auto 25px;
+
+  color: #65705c;
+  font-size: 14px;
+
+  max-width: 520px;
+}
+
+
+/* =========================
+   LETTER CARDS
+========================= */
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: #ffffff;
+
+  border: 1px solid #e5e6dc;
+  border-radius: 18px;
+
+  padding: 22px 12px;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  box-shadow:
+    0 4px 15px rgba(70, 75, 60, 0.04);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(70, 75, 60, 0.08);
+}
+
+.card.locked {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.card.locked:hover {
+  transform: none;
+
+  box-shadow:
+    0 4px 15px rgba(70, 75, 60, 0.04);
+}
+
+.card.open-today {
+  border-color: #cbd9c1;
+  background: #fbfcf9;
+}
+
+.day {
+  font-family: Arial, sans-serif;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  color: #9a9f91;
+
+  margin-bottom: 10px;
+}
+
+.card-emoji {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 15px;
+  color: #565c50;
+}
+
+
+/* =========================
+   LETTER POPUP
+========================= */
+
+.letter-box {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(45, 49, 42, 0.38);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  z-index: 200;
+}
+
+.letter-paper {
+  position: relative;
+
+  width: min(100%, 570px);
+
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  background: #fffdf8;
+
+  border-radius: 24px;
+
+  padding: 45px 35px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.15);
+
+  animation: letterOpen 0.35s ease;
+}
+
+.close {
+  position: absolute;
+
+  right: 20px;
+  top: 15px;
+
+  border: none;
+  background: transparent;
+
+  font-size: 28px;
+
+  color: #777b70;
+
+  cursor: pointer;
+}
+
+.letter-emoji {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.letter-date {
+  font-family: Arial, sans-serif;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  color: #a1a59a;
+
+  margin-bottom: 12px;
+}
+
+.letter-paper h2 {
+  font-size: 25px;
+
+  font-weight: 500;
+
+  color: #484d43;
+
+  margin-bottom: 25px;
+}
+
+.letter-text {
+  white-space: pre-line;
+
+  text-align: left;
+
+  line-height: 1.85;
+
+  font-size: 16px;
+
+  color: #555a50;
+}
+
+.signature {
+  margin-top: 28px;
+
+  color: #8b927f;
+
+  text-align: right;
+
+  font-size: 15px;
+}
+
+footer {
+  margin-top: 45px;
+
+  font-size: 12px;
+
+  color: #aaa;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes letterOpen {
+
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+}
+
+
+/* =========================
+   PHONE
+========================= */
+
+@media (max-width: 500px) {
+
+  .app {
+    padding: 35px 16px;
+  }
+
+  .welcome-content h1 {
+    font-size: 29px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .letters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .letter-paper {
+    padding: 40px 25px;
+  }
+
+  .letter-text {
+    font-size: 15px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     WELCOME SCREEN
+===================================================== -->
+
+<div id="welcomeScreen" class="welcome-screen">
+
+  <div class="welcome-content">
+
+    <div class="big-emojis">
+      🐸 🦊
+    </div>
+
+    <p class="tiny">
+      A LITTLE SOMETHING FOR YOU
+    </p>
+
+    <h1>
+      For the nights you're away
+    </h1>
+
+    <p class="welcome-text">
+
+      Hey, fox. 🦊
+      <br><br>
+
+      I made something for you.
+      <br>
+
+      There are 10 little letters waiting for you —
+      one for each night.
+
+      <br><br>
+
+      Please don't rush them.
+      <br>
+
+      Open one each night. 🌙
+
+    </p>
+
+    <button onclick="enterSite()">
+      Start with Night 01 💌
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN SITE
+===================================================== -->
+
+<div id="mainSite" class="app hidden">
+
+
+  <div class="intro">
+
+    <div class="emojis">
+      🐸　🦊
+    </div>
+
+    <h1>
+      For the nights you're away
+    </h1>
+
+    <p class="subtitle">
+      10 little letters from me to you.
+    </p>
+
+    <p class="small">
+
+      One for each night.
+      <br>
+
+      August 13 — August 22, 2026
+
+    </p>
+
+  </div>
+
+
+  <div id="todayMessage"
+       class="today-message">
+  </div>
+
+
+  <div id="letters"
+       class="letters">
+  </div>
+
+
+
+  <!-- =================================================
+       LETTER POPUP
+  ================================================== -->
+
+  <div id="letterBox"
+       class="letter-box hidden">
+
+    <div class="letter-paper">
+
+      <button class="close"
+              onclick="closeLetter()">
+
+        ×
+
+      </button>
+
+
+      <div id="letterEmoji"
+           class="letter-emoji">
+      </div>
+
+
+      <div id="letterDate"
+           class="letter-date">
+      </div>
+
+
+      <h2 id="letterTitle">
+      </h2>
+
+
+      <div id="letterText"
+           class="letter-text">
+      </div>
+
+
+      <div class="signature">
+
+        🐸 Rana
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <footer>
+
+    made with a little love 🐸🦊
+
+  </footer>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   💌 YOUR 10 LETTERS
+=====================================================
+
+IMPORTANT:
+
+You ONLY need to replace the text inside:
+
+text: `BURAYA MEKTUP...`
+
+Keep the backticks ` `.
+
+Example:
+
+text: `Dear Yusuf,
+
+This is my letter.
+
+Love,
+Rana 🐸`
+
+===================================================== */
+
+
+const letters = [
+
+
+  /* ===================================================
+     NIGHT 1 — AUGUST 13
+     🐸
+  =================================================== */
+
+  {
+
+    day: 1,
+
+    date: "August 13, 2026",
+
+    emoji: "🐸",
+
+    title: "Your first night",
+
+    text: `BURAYA 1. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 2 — AUGUST 14
+     🦊
+  =================================================== */
+
+  {
+
+    day: 2,
+
+    date: "August 14, 2026",
+
+    emoji: "🦊",
+
+    title: "When you miss me",
+
+    text: `BURAYA 2. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 3 — AUGUST 15
+     🐸
+  =================================================== */
+
+  {
+
+    day: 3,
+
+    date: "August 15, 2026",
+
+    emoji: "🐸",
+
+    title: "When you have a bad day",
+
+    text: `BURAYA 3. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 4 — AUGUST 16
+     🦊
+  =================================================== */
+
+  {
+
+    day: 4,
+
+    date: "August 16, 2026",
+
+    emoji: "🦊",
+
+    title: "When you can't sleep",
+
+    text: `BURAYA 4. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 5 — AUGUST 17
+     🐸
+  =================================================== */
+
+  {
+
+    day: 5,
+
+    date: "August 17, 2026",
+
+    emoji: "🐸",
+
+    title: "When you're proud of yourself",
+
+    text: `BURAYA 5. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 6 — AUGUST 18
+     🦊
+  =================================================== */
+
+  {
+
+    day: 6,
+
+    date: "August 18, 2026",
+
+    emoji: "🦊",
+
+    title: "When you miss home",
+
+    text: `BURAYA 6. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 7 — AUGUST 19
+     🐸
+  =================================================== */
+
+  {
+
+    day: 7,
+
+    date: "August 19, 2026",
+
+    emoji: "🐸",
+
+    title: "When you need me",
+
+    text: `BURAYA 7. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 8 — AUGUST 20
+     🦊
+  =================================================== */
+
+  {
+
+    day: 8,
+
+    date: "August 20, 2026",
+
+    emoji: "🦊",
+
+    title: "When you doubt yourself",
+
+    text: `BURAYA 8. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 9 — AUGUST 21
+     🐸
+  =================================================== */
+
+  {
+
+    day: 9,
+
+    date: "August 21, 2026",
+
+    emoji: "🐸",
+
+    title: "One more night",
+
+    text: `BURAYA 9. MEKTUBUNU YAZ`
+
+  },
+
+
+  /* ===================================================
+     NIGHT 10 — AUGUST 22
+     🐸🦊
+  =================================================== */
+
+  {
+
+    day: 10,
+
+    date: "August 22, 2026",
+
+    emoji: "🐸🦊",
+
+    title: "Our last letter",
+
+    text: `BURAYA 10. MEKTUBUNU YAZ`
+
+  }
+
+];
+
+
+
+/* =====================================================
+   DATE SYSTEM
+===================================================== */
+
+const startDate =
+  new Date("2026-08-13T00:00:00");
+
+
+
+function getUnlockedDay() {
+
+
+  const today =
+    new Date();
+
+
+  const todayDate =
+    new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate()
+    );
+
+
+  const firstDay =
+    new Date(
+      startDate.getFullYear(),
+      startDate.getMonth(),
+      startDate.getDate()
+    );
+
+
+  const difference =
+    Math.floor(
+      (todayDate - firstDay)
+      /
+      (1000 * 60 * 60 * 24)
+    );
+
+
+  return Math.min(
+    Math.max(
+      difference + 1,
+      0
+    ),
+    letters.length
+  );
+
+}
+
+
+
+/* =====================================================
+   ENTER SITE
+===================================================== */
+
+function enterSite() {
+
+
+  document
+    .getElementById("welcomeScreen")
+    .classList
+    .add("hidden");
+
+
+  document
+    .getElementById("mainSite")
+    .classList
+    .remove("hidden");
+
+
+  renderLetters();
+
+}
+
+
+
+/* =====================================================
+   CREATE LETTER CARDS
+===================================================== */
+
+function renderLetters() {
+
+
+  const container =
+    document.getElementById("letters");
+
+
+  container.innerHTML = "";
+
+
+  const unlockedDay =
+    getUnlockedDay();
+
+
+  const todayMessage =
+    document.getElementById(
+      "todayMessage"
+    );
+
+
+
+  if (unlockedDay === 0) {
+
+
+    todayMessage.innerHTML =
+      "🐸🦊 Your first letter will open on August 13.";
+
+
+  }
+
+  else if (unlockedDay >= 10) {
+
+
+    todayMessage.innerHTML =
+      "🐸🦊 All ten letters are now yours.";
+
+
+  }
+
+  else {
+
+
+    todayMessage.innerHTML =
+      `🌙 Tonight's letter is Night ${
+        String(unlockedDay).padStart(2, "0")
+      }.`;
+
+  }
+
+
+
+  letters.forEach(letter => {
+
+
+    const card =
+      document.createElement("div");
+
+
+    const isUnlocked =
+      letter.day <= unlockedDay;
+
+
+    card.className =
+      isUnlocked
+        ? "card open-today"
+        : "card locked";
+
+
+
+    if (isUnlocked) {
+
+
+      card.innerHTML = `
+
+        <div class="day">
+
+          NIGHT ${
+            String(letter.day)
+              .padStart(2, "0")
+          }
+
+        </div>
+
+
+        <div class="card-emoji">
+
+          ${letter.emoji}
+
+        </div>
+
+
+        <div class="card-title">
+
+          ${letter.title}
+
+        </div>
+
+      `;
+
+
+      card.onclick =
+        () => openLetter(letter);
+
+
+    }
+
+    else {
+
+
+      card.innerHTML = `
+
+        <div class="day">
+
+          NIGHT ${
+            String(letter.day)
+              .padStart(2, "0")
+          }
+
+        </div>
+
+
+        <div class="card-emoji">
+
+          🔒
+
+        </div>
+
+
+        <div class="card-title">
+
+          Locked for now
+
+        </div>
+
+      `;
+
+    }
+
+
+    container.appendChild(card);
+
+  });
+
+}
+
+
+
+/* =====================================================
+   OPEN LETTER
+===================================================== */
+
+function openLetter(letter) {
+
+
+  document
+    .getElementById("letterEmoji")
+    .textContent =
+    letter.emoji;
+
+
+  document
+    .getElementById("letterDate")
+    .textContent =
+    letter.date;
+
+
+  document
+    .getElementById("letterTitle")
+    .textContent =
+    letter.title;
+
+
+  document
+    .getElementById("letterText")
+    .textContent =
+    letter.text;
+
+
+  document
+    .getElementById("letterBox")
+    .classList
+    .remove("hidden");
+
+}
+
+
+
+/* =====================================================
+   CLOSE LETTER
+===================================================== */
+
+function closeLetter() {
+
+
+  document
+    .getElementById("letterBox")
+    .classList
+    .add("hidden");
+
+}
+
+
+
+/* =====================================================
+   ESC KEY
+===================================================== */
+
+document.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Escape") {
+
+      closeLetter();
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
